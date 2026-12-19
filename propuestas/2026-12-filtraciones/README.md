@@ -24,7 +24,9 @@ Las migraciones D1 son privadas según [DEVELOPMENT.md](../../DEVELOPMENT.md). E
 
 - Las fechas son las de la comunicación o publicación citada. En Pampling y Exvagos es la del alta en Have I Been Pwned. `incidente` y `deteccion` solo se rellenan con días exactos que da una fuente; en HTCMania, Pampling y Exvagos el día del incidente es el que publica Have I Been Pwned.
 
-- Las cifras son cuentas o correos de todos los países, no personas ni residentes en España. Los identificadores y sectores son propuestas. Faltan los iconos de las once entidades en `public/logos/` y el correo de protección de datos de cada una (`privacidad`). No consta ninguna sanción.
+- Las cifras son cuentas o correos de todos los países, no personas ni residentes en España. Los identificadores y sectores son propuestas. Falta el correo de protección de datos de cada entidad (`privacidad`). No consta ninguna sanción.
+
+- Los iconos de las once entidades están en `public/logos/`. Salen de la web de cada entidad, de su app oficial en Google Play (HTCMania y MobiFriends) o de Internet Archive (Foro del Guardia Civil, logo de 2010). El de Freepik es el que sirve hoy freepik.com y el de Exvagos, su favicon de 32 px ampliado.
 
 - Instantánea pública del 19-12-2026: 441 incidentes y 391 entidades. Ninguna de las once entidades figura en el índice y no hay colisión de empresa + fecha.
 
