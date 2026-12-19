@@ -1,0 +1,452 @@
+{
+  "fecha_revision": "2026-12-19",
+  "origen": "Cruce del registro público con nombres de archivo de filtraciones que circulan y búsqueda de fuentes públicas de cada candidato. Sin issue asociado.",
+  "registro": {
+    "url": "https://brechas.es/datos/registro.json",
+    "incidentes": 441,
+    "entidades": 391,
+    "alcance": "Instantánea pública, no acceso a la D1 de producción ni escritura."
+  },
+  "criterios": "https://github.com/midudev/brechas.es/blob/main/src/pages/criterios.astro",
+  "total_propuestas": 11,
+  "con_revision": 4,
+  "sin_revision": 7,
+  "descartadas": 0,
+  "notas": [
+    "Los candidatos salen de cruzar el índice público del registro con nombres de archivo de filtraciones que circulan. Un nombre de archivo es una pista, no una prueba: las fichas se apoyan solo en las fuentes públicas enlazadas y no trasladan ningún dato de esos archivos.",
+    "Seis fichas tienen fuente suficiente: comunicado o aviso de la entidad (Freepik, HTCMania, Jobandtalent), prensa con verificación de un tercero (MobiFriends) o ficha verificada de Have I Been Pwned sin comunicado (Pampling y Exvagos, como IDC Games en la propuesta del issue #26).",
+    "Cuatro fichas (RFEF, Bambuy, Foro del Guardia Civil y Wegow) solo las ha publicado la prensa. Los criterios admiten estos casos con la etiqueta de alcance por confirmar si la ficha indica que falta la confirmación oficial: las cuatro lo dicen en el título y en los hechos. Aun así, la prensa recoge aquí lo que afirma un actor, no un ataque comprobado: decidir si basta o se aplazan.",
+    "En esas cuatro, el riesgo Alto es provisional y se apoya en lo que describe el medio (DNI o hashes de contraseña), no en datos verificados. Puede bajarse a Medio si se prefiere no apoyarse en esa descripción. Por el mismo motivo `expuestos` va vacío: la entidad no lo ha aclarado y no se supone.",
+    "ONU Turismo es un caso límite y se recomienda valorar su descarte: organismo internacional, foro antiguo con altas de spam y sin personas afectadas en España acreditadas.",
+    "Las fechas son las de la comunicación o publicación citada. En Pampling y Exvagos es la del alta en Have I Been Pwned. `incidente` y `deteccion` solo se rellenan con días exactos que da una fuente; en HTCMania, Pampling y Exvagos el día del incidente es el que publica Have I Been Pwned.",
+    "Las cifras son cuentas o correos de todos los países, no personas ni residentes en España. Los identificadores y sectores son propuestas. Faltan los iconos de las once entidades en `public/logos/` y el correo de protección de datos de cada una (`privacidad`). No consta ninguna sanción.",
+    "Instantánea pública del 19-12-2026: 441 incidentes y 391 entidades. Ninguna de las once entidades figura en el índice y no hay colisión de empresa + fecha."
+  ],
+  "fichas": [
+    {
+      "ficha": {
+        "empresa": "freepik",
+        "nombre": "Freepik",
+        "fecha": "2020-08-21",
+        "riesgo": "Alto",
+        "resumen": "Correo y hash de contraseña",
+        "titulo": "Extracción de correos y hashes de contraseñas de Freepik y Flaticon",
+        "datos": "Correo electrónico de 8,3 millones de usuarios y, en 3,77 millones de ellos, el hash de la contraseña (bcrypt en 3,55 millones y MD5 con sal en 229.000).",
+        "revisar": null,
+        "hechos": "Freepik Company, con sede en Málaga, comunicó el 21 de agosto de 2020 que un atacante había extraído datos de sus 8,3 millones de usuarios más antiguos. Aprovechó una inyección SQL en Flaticon. De ellos, 4,5 millones solo entraban con Google, Facebook o Twitter y no tenían contraseña guardada. Las cifras son mundiales: no hay desglose de España.",
+        "respuesta": "Avisó a los usuarios afectados y a las autoridades, anuló las contraseñas guardadas con MD5, pasó todos los hashes a bcrypt, amplió el trabajo con consultores de seguridad externos y revisó sus medidas.",
+        "consejo": "Si tenías cuenta en Freepik o Flaticon antes de agosto de 2020, cambia la contraseña y todas las que reutilizaste. Desconfía de correos que te pidan iniciar sesión desde un enlace.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Comunicado de Freepik (copia de Internet Archive)",
+            "https://web.archive.org/web/20200824172905/https://www.freepik.com/blog/statement-on-security-incident-at-freepik-company/"
+          ],
+          [
+            "Silicon Republic: 8,3 millones de usuarios de Freepik expuestos",
+            "https://www.siliconrepublic.com/enterprise/freepik-stock-photo-data-breach"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": "contrasena,contacto",
+        "incidente": null,
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Tecnología",
+      "nota_editorial": "El comunicado original devolvió 403 a la descarga automática: abrirlo en un navegador y, si sigue publicado, enlazarlo en lugar de la copia archivada. No convertir los 8,3 millones en personas ni atribuirlos a España. Have I Been Pwned no tiene ficha de este incidente.",
+      "decision": "incorporar",
+      "sintesis_editorial": "Freepik confirmó que un atacante extrajo el correo de 8,3 millones de usuarios y el hash de la contraseña de 3,77 millones a través de una inyección SQL en Flaticon."
+    },
+    {
+      "ficha": {
+        "empresa": "htcmania",
+        "nombre": "HTCMania",
+        "fecha": "2020-03-01",
+        "riesgo": "Alto",
+        "resumen": "Correo, usuario y hash de contraseña",
+        "titulo": "Filtración de la base de datos de usuarios del foro HTCMania",
+        "datos": "Correo electrónico, nombre de usuario, dirección IP, fecha de nacimiento y contraseñas en hash MD5 con sal, incluido el historial de contraseñas (categorías según Have I Been Pwned).",
+        "revisar": null,
+        "hechos": "El administrador del foro comunicó el 1 de marzo de 2020 un posible acceso no autorizado a la base de usuarios. Había aparecido información suya en un portal de descargas. Atribuyó el acceso a los servidores de su proveedor y no al software del foro. Have I Been Pwned fecha la extracción el 4 de enero de 2020 y cuenta 1.488.089 cuentas. No hay desglose por países.",
+        "respuesta": "Recomendó cambiar la contraseña, informó a la Guardia Civil y trasladó el caso a su proveedor. No envió correos individuales porque durante años el registro no exigió un correo real. INCIBE publicó un aviso para los usuarios el 5 de marzo de 2020.",
+        "consejo": "Si tenías cuenta en HTCMania antes de 2020, cambia la contraseña y todas las que reutilizaste. Usa una distinta en cada servicio.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Aviso de HTCMania en su foro (copia de Internet Archive)",
+            "https://web.archive.org/web/20200326161605/https://www.htcmania.com/showthread.php?t=1540312"
+          ],
+          [
+            "INCIBE: actualiza tus contraseñas de acceso al foro HTCMania",
+            "https://www.incibe.es/index.php/ciudadania/avisos/actualiza-tus-contrasenas-de-acceso-al-foro-htcmania"
+          ],
+          [
+            "Genbeta: HTCMania fue hackeada en enero",
+            "https://www.genbeta.com/seguridad/htcmania-fue-hackeada-enero-exponiendo-casi-1-5-millones-cuentas-asi-puedes-ver-tus-datos-estan-comprometidos"
+          ],
+          [
+            "Have I Been Pwned: HTCMania",
+            "https://haveibeenpwned.com/Breach/HTCMania"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": "contrasena,contacto",
+        "incidente": "2020-01-04",
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 1
+      },
+      "sector": "Tecnología",
+      "nota_editorial": "El aviso del foro decía que las contraseñas no estaban comprometidas por estar cifradas; Have I Been Pwned confirma que los hashes MD5 con sal formaban parte de los datos, así que se tratan como expuestos. El hilo original está tras un bloqueo antibots y se enlaza la copia del 26 de marzo de 2020. La cifra son cuentas, no personas.",
+      "decision": "incorporar",
+      "sintesis_editorial": "HTCMania reconoció la filtración de datos de su base de usuarios, INCIBE avisó a los afectados y Have I Been Pwned incorporó cerca de 1,5 millones de cuentas con hashes de contraseña."
+    },
+    {
+      "ficha": {
+        "empresa": "jobandtalent",
+        "nombre": "Jobandtalent",
+        "fecha": "2018-07-12",
+        "riesgo": "Alto",
+        "resumen": "Correo, nombre y hash de contraseña",
+        "titulo": "Acceso no autorizado a un servidor de Jobandtalent con datos de usuarios",
+        "datos": "Nombre y apellidos, correo electrónico, dirección IP y contraseña cifrada (hash SHA-1 con sal, según Have I Been Pwned).",
+        "revisar": null,
+        "hechos": "Jobandtalent avisó por correo a sus usuarios de que el 5 de julio de 2018 detectó el acceso de un tercero a su servidor; Genbeta lo publicó el 12 de julio. Have I Been Pwned sitúa la extracción hacia febrero de 2018, cuenta unos 11 millones de cuentas y señala que los datos se pusieron a la venta un año después. La plataforma operaba en varios países y no hay cifra de España.",
+        "respuesta": "Cortó el acceso, restableció las contraseñas de los usuarios y comunicó el incidente a la AEPD. Dijo no tener indicios de que otra información sensible se hubiera visto afectada.",
+        "consejo": "Si tenías cuenta en 2018 o antes, cambia la contraseña y todas las que reutilizaste. Desconfía de ofertas de empleo por correo que pidan datos o pagos.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Genbeta: datos de usuarios de Jobandtalent comprometidos",
+            "https://www.genbeta.com/seguridad/millones-datos-usuarios-web-empleo-espanola-jobandtalent-han-sido-comprometidos"
+          ],
+          [
+            "INCIBE-CERT: fuga de información en Jobandtalent (inglés)",
+            "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/information-leak-jobandtalent"
+          ],
+          [
+            "Have I Been Pwned: Jobandtalent",
+            "https://haveibeenpwned.com/Breach/JobAndTalent"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": "contrasena,contacto",
+        "incidente": null,
+        "deteccion": "2018-07-05",
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Servicios",
+      "nota_editorial": "La fecha es la de la publicación de Genbeta, que reproduce el correo de la empresa; no se ha localizado un comunicado en su web. La empresa y Have I Been Pwned difieren en la fecha del acceso (julio frente a febrero de 2018): podrían ser el mismo incidente detectado tarde, no darlo por hecho. Los 11 millones son cuentas de todos los países. Comprobar la etiqueta de facturación antes de cargar.",
+      "decision": "incorporar",
+      "sintesis_editorial": "Jobandtalent comunicó a sus usuarios y a la AEPD un acceso no autorizado a su servidor. Have I Been Pwned incorporó después unos 11 millones de cuentas con nombres, correos, IP y hashes de contraseña."
+    },
+    {
+      "ficha": {
+        "empresa": "mobifriends",
+        "nombre": "MobiFriends",
+        "fecha": "2020-05-09",
+        "riesgo": "Alto",
+        "resumen": "Correo, móvil y hash de contraseña",
+        "titulo": "Filtración de datos de usuarios de la aplicación de citas MobiFriends",
+        "datos": "Correo electrónico, nombre de usuario, teléfono móvil, fecha de nacimiento, género, actividad en la web y la aplicación y contraseñas en hash MD5. Las fuentes excluyen mensajes privados e imágenes.",
+        "revisar": null,
+        "hechos": "Security Affairs publicó el 9 de mayo de 2020 que los datos de 3.688.060 usuarios de MobiFriends, servicio de citas de Barcelona, estaban disponibles en un foro. Los localizó la firma Risk Based Security. Se ofrecieron a la venta el 12 de enero de 2020 y se difundieron sin restricciones el 12 de abril. Have I Been Pwned cuenta 3,5 millones de correos únicos. No hay cifra de España.",
+        "respuesta": "No se ha localizado un comunicado público de MobiFriends. Según Security Affairs, la empresa no había informado del incidente.",
+        "consejo": "Cambia la contraseña y las que reutilizaste: un hash MD5 se descifra con facilidad. Desconfía de mensajes que mencionen tu perfil o intenten extorsionarte por haber usado el servicio.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Security Affairs: datos de 3,68 millones de usuarios de MobiFriends (inglés)",
+            "https://securityaffairs.com/102970/data-breach/mobifriends-data-breach.html"
+          ],
+          [
+            "Have I Been Pwned: MobiFriends",
+            "https://haveibeenpwned.com/Breach/MobiFriends"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": "contrasena,contacto",
+        "incidente": null,
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Tecnología",
+      "nota_editorial": "Have I Been Pwned marca esta brecha como sensible por ser un servicio de citas: no añadir más detalle que el de las fuentes. Las fechas del incidente difieren (enero de 2019 según el vendedor, 6 de enero de 2020 en Have I Been Pwned). No se abrió el informe original de Risk Based Security; se cita a través de Security Affairs.",
+      "decision": "incorporar",
+      "sintesis_editorial": "Los datos de unos 3,7 millones de usuarios de MobiFriends, con teléfonos y hashes MD5 de contraseñas, se vendieron y después se difundieron gratis en foros. No consta comunicado de la empresa."
+    },
+    {
+      "ficha": {
+        "empresa": "pampling",
+        "nombre": "Pampling",
+        "fecha": "2023-08-31",
+        "riesgo": "Alto",
+        "resumen": "Correo, nombre y hash de contraseña",
+        "titulo": "Exposición de cuentas de clientes de Pampling con hashes de contraseñas",
+        "datos": "Correo electrónico, nombre, nombre de usuario y contraseña en hash MD5 sin sal.",
+        "revisar": null,
+        "hechos": "Have I Been Pwned incorporó el 31 de agosto de 2023 una brecha de la tienda de camisetas Pampling con 383.468 correos únicos de clientes. La sitúa en enero de 2020 y señala que los datos se compartieron después en un foro. No existe desglose de clientes en España.",
+        "respuesta": "No se ha localizado respuesta pública de Pampling ni confirmación de medidas aplicadas.",
+        "consejo": "Si tenías cuenta en Pampling antes de 2020, cambia la contraseña y todas las que reutilizaste: el MD5 sin sal se descifra con facilidad.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Have I Been Pwned: Pampling",
+            "https://haveibeenpwned.com/Breach/Pampling"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": "contrasena,contacto",
+        "incidente": "2020-01-04",
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Comercio",
+      "nota_editorial": "Evidencia independiente de datos, no confirmación de la empresa: mismo criterio que IDC Games en la propuesta del issue #26. La fecha es la del alta en Have I Been Pwned. No se han encontrado prensa ni comunicado.",
+      "decision": "incorporar",
+      "sintesis_editorial": "Have I Been Pwned incorporó unos 383.000 correos de clientes de Pampling con nombres y hashes MD5 sin sal. No se ha encontrado comunicado de la empresa."
+    },
+    {
+      "ficha": {
+        "empresa": "exvagos",
+        "nombre": "Exvagos",
+        "fecha": "2024-03-28",
+        "riesgo": "Alto",
+        "resumen": "Correo, usuario y hash de contraseña",
+        "titulo": "Exposición de cuentas del sitio de descargas Exvagos",
+        "datos": "Correo electrónico, nombre de usuario, dirección IP, fecha de nacimiento y contraseña en hash MD5.",
+        "revisar": null,
+        "hechos": "Have I Been Pwned incorporó el 28 de marzo de 2024 una brecha del sitio de descargas directas Exvagos con 2.121.789 correos únicos. La sitúa en julio de 2022 y señala que circuló después dentro de una recopilación mayor. El sitio está en español y tiene usuarios de varios países: no hay cifra de España.",
+        "respuesta": "No se ha localizado respuesta pública de los responsables del sitio.",
+        "consejo": "Si tenías cuenta en Exvagos, cambia la contraseña y todas las que reutilizaste. Activa el doble factor donde puedas.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Have I Been Pwned: Exvagos",
+            "https://haveibeenpwned.com/Breach/Exvagos"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": "contrasena,contacto",
+        "incidente": "2022-07-21",
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Ocio",
+      "nota_editorial": "Evidencia independiente de datos, sin prensa ni comunicado. Antes de cargar, confirmar que el caso entra en el alcance del registro: es un sitio en español sin titular identificado y no consta cuántos usuarios son de España.",
+      "decision": "incorporar",
+      "sintesis_editorial": "Have I Been Pwned incorporó unos 2,1 millones de cuentas de Exvagos con IP, fecha de nacimiento y hashes MD5. No se ha encontrado comunicado del sitio."
+    },
+    {
+      "ficha": {
+        "empresa": "rfef",
+        "nombre": "Real Federación Española de Fútbol",
+        "fecha": "2026-07-16",
+        "riesgo": "Alto",
+        "resumen": "Posibles DNI escaneados y facturas",
+        "titulo": "Supuesto acceso a archivos de la Academia de Entrenadores de la RFEF",
+        "datos": "Sin confirmar. Según el autor de la publicación: escaneos de DNI por ambas caras, fotografías de perfil, facturas, documentos administrativos y material de cursos. La muestra se vincularía con al menos 16 usuarios.",
+        "revisar": "2026-12-26",
+        "hechos": "Escudo Digital publicó el 16 de julio de 2026 que alguien afirmaba haber accedido a la plataforma de la Academia Nacional de Entrenadores de la RFEF. El autor, con el alias «misere», lo atribuyó a una mala configuración de Firebase en academia.rfef.es y dijo haber extraído 504 archivos y enumerado 113.681 identificadores de usuario. La RFEF no lo ha confirmado.",
+        "respuesta": "No consta respuesta pública de la RFEF.",
+        "consejo": "Si has enviado tu DNI a la Academia de Entrenadores, vigila contrataciones o altas que no reconozcas y desconfía de mensajes sobre cursos o pagos que no esperabas.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Escudo Digital: supuesta filtración de datos de la Academia de la RFEF",
+            "https://www.escudodigital.com/ciberseguridad/rfef-escuela-entrenadores-brecha-datos.html"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": null,
+        "incidente": null,
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Deporte",
+      "nota_editorial": "Reivindicación recogida por un medio, sin confirmación de la RFEF ni verificación independiente. Los 113.681 identificadores son cuentas enumeradas, no personas con datos expuestos: no usarlos como cifra de afectados. Es un incidente distinto del ciberataque a la web de la RFEF de junio de 2021, del que informó Vozpópuli y que podría ser otra ficha (no revisado aquí). Las federaciones deportivas no llevan etiqueta de sector público.",
+      "decision": "a decidir: sin confirmar",
+      "sintesis_editorial": "Un medio especializado recogió la afirmación de un actor de haber descargado archivos, entre ellos escaneos de DNI, de la plataforma de la Academia de Entrenadores de la RFEF. No hay confirmación."
+    },
+    {
+      "ficha": {
+        "empresa": "bambuy",
+        "nombre": "Bambuy",
+        "fecha": "2026-06-06",
+        "riesgo": "Alto",
+        "resumen": "Posibles DNI, dirección y teléfono",
+        "titulo": "Publicación sin confirmar de una base de datos de clientes de Bambuy",
+        "datos": "Sin confirmar. Según el autor de la publicación: nombre y apellidos, empresa, dirección postal, teléfonos fijo y móvil, NIF o DNI, país y región y fechas de alta de la cuenta.",
+        "revisar": "2026-12-26",
+        "hechos": "Escudo Digital publicó el 6 de junio de 2026 que alguien había difundido gratis en un foro una base de datos SQL que atribuye a la tienda online Bambuy. El autor usa el alias «Bambi». Bambuy, tienda española de electrónica, no lo ha confirmado y no se conoce el número de clientes.",
+        "respuesta": "No consta respuesta pública de Bambuy. El medio le pidió su versión y no había publicado respuesta.",
+        "consejo": "Si has comprado en Bambuy, desconfía de llamadas y mensajes que citen tu dirección o tus pedidos, y no facilites datos ni pagos desde enlaces recibidos.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Escudo Digital: filtrados los datos de clientes de una tienda online de tecnología",
+            "https://www.escudodigital.com/ciberseguridad/tienda-online-tecnologia-brecha-datos.html"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": null,
+        "incidente": null,
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Comercio",
+      "nota_editorial": "Reivindicación recogida por un medio, sin confirmación de la tienda ni verificación independiente. No se ha consultado el foro ni la base de datos.",
+      "decision": "a decidir: sin confirmar",
+      "sintesis_editorial": "Un medio especializado recogió la publicación gratuita de una base de datos atribuida a Bambuy con datos de contacto y NIF o DNI de clientes. La tienda no lo ha confirmado."
+    },
+    {
+      "ficha": {
+        "empresa": "forodelguardiacivil",
+        "nombre": "Foro del Guardia Civil",
+        "fecha": "2026-02-25",
+        "riesgo": "Alto",
+        "resumen": "Posibles correos y hashes de contraseña",
+        "titulo": "Supuesta extracción de la base de usuarios de forodelguardiacivil.com",
+        "datos": "Sin confirmar. Según la muestra que describe el medio: nombre de usuario, correo electrónico, fecha de registro, rango en el foro, datos de actividad y contraseña en hash con sal, probablemente MD5.",
+        "revisar": "2026-12-26",
+        "hechos": "Escudo Digital publicó el 25 de febrero de 2026 que alguien afirmaba haber extraído más de 233.000 registros de usuarios de forodelguardiacivil.com. El autor, con el alias «Intel Shadow», lo anunció el día anterior en un foro de filtraciones. Es un foro independiente sobre oposiciones y vida profesional, sin relación oficial con la Guardia Civil. Sus responsables no lo han confirmado.",
+        "respuesta": "No consta respuesta pública de los responsables del foro.",
+        "consejo": "Si tienes cuenta en el foro, cambia la contraseña y todas las que reutilizaste, y desconfía de correos que mencionen tu usuario o tu oposición.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Escudo Digital: un ataque al foro podría haber filtrado datos de 233.000 usuarios",
+            "https://www.escudodigital.com/ciberseguridad/foro-guardia-civil-datos-filtrados.html"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": null,
+        "incidente": null,
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Servicios",
+      "nota_editorial": "No confundir con la entidad `guardiacivil` del registro: es un foro privado, y el nombre de la ficha debe dejarlo claro. El titular del medio escribe «foroguardiacivil.com» y el texto «forodelguardiacivil.com»; se usa el segundo. Reivindicación sin confirmación del foro ni verificación independiente. Los 233.000 registros son cuentas históricas, no personas.",
+      "decision": "a decidir: sin confirmar",
+      "sintesis_editorial": "Un medio especializado recogió la afirmación de un actor de haber extraído la tabla de usuarios de un foro no oficial sobre la Guardia Civil, con correos y hashes de contraseña. No hay confirmación."
+    },
+    {
+      "ficha": {
+        "empresa": "wegow",
+        "nombre": "Wegow",
+        "fecha": "2025-09-10",
+        "riesgo": "Alto",
+        "resumen": "Posibles DNI y datos de entradas",
+        "titulo": "Supuesta filtración de datos de compradores de entradas de Wegow",
+        "datos": "Sin confirmar. Según la publicación: nombre y apellidos, correo electrónico, DNI, referencia y fecha de compra, detalles de la entrada (precio, código QR, asiento y código de acceso), ciudad y región y método de pago.",
+        "revisar": "2026-12-26",
+        "hechos": "Daily Dark Web publicó el 10 de septiembre de 2025 que un actor había difundido en un foro una base de datos que atribuye a Wegow, con datos de 45.600 usuarios. Wegow es una plataforma española de entradas de conciertos. La publicación situaba el incidente en ese mismo mes. Wegow no lo ha confirmado.",
+        "respuesta": "No consta respuesta pública de Wegow.",
+        "consejo": "Si compraste entradas en Wegow, desconfía de mensajes sobre reembolsos, cambios de fecha o pagos pendientes y comprueba cualquier aviso en la web oficial.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "Daily Dark Web: supuesta filtración de datos de 45.600 usuarios de Wegow (inglés)",
+            "https://dailydarkweb.net/spanish-concert-platform-wegow-allegedly-breached-data-of-45600-users-leaked-online/"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": null,
+        "incidente": null,
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Ocio",
+      "nota_editorial": "Es el caso con menos respaldo: una sola web especializada que recoge una publicación en un foro, sin prensa generalista ni comunicado. «Método de pago» no equivale a datos de tarjeta: no subir a riesgo muy alto sin constancia. No se ha consultado el foro.",
+      "decision": "a decidir: sin confirmar",
+      "sintesis_editorial": "Una web especializada recogió la publicación de una base de datos atribuida a Wegow con nombres, correos, DNI y detalles de entradas de 45.600 usuarios. La empresa no lo ha confirmado."
+    },
+    {
+      "ficha": {
+        "empresa": "onuturismo",
+        "nombre": "ONU Turismo",
+        "fecha": "2016-02-25",
+        "riesgo": "Alto",
+        "resumen": "Usuario, correo y hash de contraseña",
+        "titulo": "Volcado de la base de datos de un foro de la Organización Mundial del Turismo",
+        "datos": "Nombre de usuario, correo electrónico y contraseña en hash MD5 de más de 1.300 registros de un foro.",
+        "revisar": null,
+        "hechos": "IBTimes UK publicó el 25 de febrero de 2016 que el grupo TeamPoison había alterado un foro web de la Organización Mundial del Turismo y volcado su base de datos. Es la agencia de la ONU con sede en Madrid que hoy se llama ONU Turismo. El medio vio el volcado y señaló que la base parecía antigua y llena de altas de spam. El acceso se atribuyó a una inyección SQL.",
+        "respuesta": "No se ha localizado respuesta pública de la organización.",
+        "consejo": "Si te registraste en los foros de la OMT antes de 2016, cambia esa contraseña en cualquier servicio donde la reutilizaras.",
+        "revision": "2026-12-19",
+        "fuentes": [
+          [
+            "IBTimes UK: la web de turismo de la ONU, atacada por TeamPoison (inglés)",
+            "https://www.ibtimes.co.uk/un-tourism-website-breached-defaced-by-teampoison-hacking-collective-1545903"
+          ]
+        ],
+        "ibex35": null,
+        "gran_empresa": 0,
+        "publica": null,
+        "participacion_publica": null,
+        "expuestos": "contrasena,contacto",
+        "incidente": null,
+        "deteccion": null,
+        "aviso": null,
+        "origen": null,
+        "proveedor_anonimo": 0
+      },
+      "sector": "Turismo",
+      "nota_editorial": "Se recomienda valorar su descarte: es un organismo internacional y no una administración española, el foro era antiguo, buena parte de los registros eran altas de spam según la propia fuente y no consta ninguna persona afectada en España. Una sola fuente periodística. No lleva etiqueta de sector público.",
+      "decision": "a decidir: caso límite",
+      "sintesis_editorial": "Un grupo publicó más de 1.300 registros de un foro web de la Organización Mundial del Turismo, con correos y hashes MD5. La propia fuente indica que la base era antigua y contenía mucho spam."
+    }
+  ],
+  "exclusiones": []
+}
